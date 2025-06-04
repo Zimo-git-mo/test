@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        text { font-family: "Microsoft YaHei", sans-serif; }
+    </style>
+    <!-- 背景渐变 -->
+    <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#E8F4FF;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    
+    <!-- 主背景 -->
+    <path d="M 50 100 L 750 100 L 750 500 L 50 500 Z" fill="url(#grad)" />
+    
+    <!-- 标题 -->
+    <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="bold" fill="#1A4B8C">企业AI助理技术架构</text>
+    
+    <!-- 顶部应用层 -->
+    <g transform="translate(0,120)">
+        <rect x="100" y="0" width="600" height="40" rx="5" fill="#E3F2FD"/>
+        <text x="150" y="25" font-size="14">管理类AI助理</text>
+        <text x="400" y="25" font-size="14">营销类AI助理</text>
+        <text x="650" y="25" font-size="14">办公类AI助理</text>
+    </g>
+    
+    <!-- 中间能力层 -->
+    <g transform="translate(0,200)">
+        <rect x="100" y="0" width="600" height="40" rx="5" fill="#BBDEFB"/>
+        <text x="200" y="25" font-size="14">智能对话</text>
+        <text x="350" y="25" font-size="14">智能决策</text>
+        <text x="500" y="25" font-size="14">智能分析</text>
+        <text x="650" y="25" font-size="14">智能推荐</text>
+    </g>
+    
+    <!-- YAGO平台层 -->
+    <g transform="translate(0,280)">
+        <rect x="100" y="0" width="600" height="40" rx="5" fill="#90CAF9"/>
+        <text x="400" y="25" text-anchor="middle" font-size="14">YAGO智能应用开发管理运营平台&LLMOPS平台</text>
+    </g>
+    
+    <!-- 底部数据层 -->
+    <g transform="translate(0,360)">
+        <rect x="100" y="0" width="600" height="60" rx="5" fill="#64B5F6"/>
+        <text x="400" y="35" text-anchor="middle" font-size="14">企业数据资产 生产数据 经营数据 客户数据</text>
+    </g>
+    
+    <!-- 右侧工程体系 -->
+    <g transform="translate(720,200)">
+        <rect x="0" y="0" width="60" height="40" rx="5" fill="#42A5F5"/>
+        <text x="30" y="25" text-anchor="middle" font-size="12" fill="white">运营工程</text>
+        <rect x="0" y="60" width="60" height="40" rx="5" fill="#42A5F5"/>
+        <text x="30" y="85" text-anchor="middle" font-size="12" fill="white">知识工程</text>
+        <rect x="0" y="120" width="60" height="40" rx="5" fill="#42A5F5"/>
+        <text x="30" y="145" text-anchor="middle" font-size="12" fill="white">数据工程</text>
+    </g>
+    
+    <!-- 连接箭头 -->
+    <g stroke="#1976D2" stroke-width="2" fill="none">
+        <path d="M 400 160 L 400 200" marker-end="url(#arrowhead)"/>
+        <path d="M 400 240 L 400 280" marker-end="url(#arrowhead)"/>
+        <path d="M 400 320 L 400 360" marker-end="url(#arrowhead)"/>
+    </g>
+    
+    <!-- 箭头标记定义 -->
+    <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#1976D2"/>
+        </marker>
+    </defs>
+</svg> 

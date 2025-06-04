@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业AI助理解决方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            transform: translateX(0);
+        }
+
+        .slide-content {
+            width: calc(100vh * 16/9);
+            height: 90vh;
+            max-width: 90vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 0;
+            padding: 3rem;
+            position: relative;
+            background: #f5f5f5;
+            margin: auto;
+        }
+
+        @media (max-aspect-ratio: 16/9) {
+            .slide-content {
+                width: 90vw;
+                height: calc(90vw * 9/16);
+                max-height: 90vh;
+            }
+        }
+
+        .slide-title {
+            font-size: 3.8rem;
+            margin-bottom: 3rem;
+            color: #003B90;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        .slide-text {
+            font-size: 1.6rem;
+            line-height: 1.8;
+            color: #333;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .slide-text ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .slide-text li {
+            margin-bottom: 1.2rem;
+            color: #333;
+        }
+
+        .slide-text strong {
+            color: #003B90;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-info p {
+            margin: 0.8rem 0;
+            color: #666;
+            font-size: 1.4rem;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        .nav-button {
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            background: #003B90;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #002a66;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* 修改圆形数字样式 */
+        [style*="display: flex; align-items: flex-start"] > div:first-child {
+            background: #003B90 !important;
+            color: white !important;
+            font-weight: 900 !important;
+            width: 45px !important;
+            height: 45px !important;
+            font-size: 1.4rem !important;
+        }
+
+        /* 技术架构图样式调整 */
+        svg rect {
+            fill: #fff;
+            stroke: #003B90;
+            stroke-width: 2;
+        }
+
+        svg text {
+            fill: #003B90;
+            font-weight: 500;
+        }
+
+        /* 修改列表样式 */
+        .slide-text ul[style*="list-style: disc"] {
+            list-style: none;
+        }
+
+        .slide-text ul[style*="list-style: disc"] li {
+            position: relative;
+            padding-left: 1.5em;
+        }
+
+        .slide-text ul[style*="list-style: disc"] li::before {
+            content: "•";
+            color: #003B90;
+            font-size: 1.5em;
+            position: absolute;
+            left: 0;
+            top: -0.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <div class="slide active">
+            <div class="slide-content">
+                <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <h1 class="slide-title">企业AI助理解决方案</h1>
+                </div>
+                <div class="footer-info">
+                    <p>时间：2025年4月30日</p>
+                    <p>部门：项目发展部</p>
+                    <p>作者：子墨</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">企业AI助理的特点</h1>
+                <div class="slide-text">
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 2rem;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">1</div>
+                            <div>
+                                <strong style="color: #1976D2; font-size: 1.5rem;">多场景定制化服务</strong>
+                                <p style="margin-top: 0.5rem;">企业AI助理可以根据企业的具体场景需求和行业特点提供定制化的服务和解决方案</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 2rem;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">2</div>
+                            <div>
+                                <strong style="color: #1976D2; font-size: 1.5rem;">应用集成能力</strong>
+                                <p style="margin-top: 0.5rem;">可以与企业现有的信息系统和应用程序集成，如CRM、ERP、HRM等，实现数据共享和流程自动化</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 2rem;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">3</div>
+                            <div>
+                                <strong style="color: #1976D2; font-size: 1.5rem;">语言和文化适应性</strong>
+                                <p style="margin-top: 0.5rem;">能够理解和使用多种语言，适应不同文化背景的员工和客户</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 2rem;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">4</div>
+                            <div>
+                                <strong style="color: #1976D2; font-size: 1.5rem;">持续学习和优化</strong>
+                                <p style="margin-top: 0.5rem;">企业AI助理通过机器学习不断优化其性能，更好地适应企业的变化和需求</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; margin-bottom: 2rem;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">5</div>
+                            <div>
+                                <strong style="color: #1976D2; font-size: 1.5rem;">培养未来工作者</strong>
+                                <p style="margin-top: 0.5rem;">拥有未来工作者才能打造未来企业，重塑工作模式、革新工作组织；为每位员工配备个性化的AI助手，以AI技术赋能全员，打造企业内部基础的核心竞争力</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">企业AI助理技术架构</h1>
+                <div class="slide-text" style="text-align: center; margin-top: 2rem; height: 80%;">
+                    <svg width="100%" height="100%" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                        <style>
+                            text { font-family: "Microsoft YaHei", sans-serif; }
+                        </style>
+                        <!-- 背景渐变 -->
+                        <defs>
+                            <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E8F4FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- 主背景 -->
+                        <path d="M 50 100 L 750 100 L 750 500 L 50 500 Z" fill="url(#grad)" />
+                        
+                        <!-- 顶部应用层 -->
+                        <g transform="translate(0,120)">
+                            <rect x="100" y="0" width="600" height="40" rx="5" fill="#E3F2FD"/>
+                            <text x="150" y="25" font-size="14">管理类AI助理</text>
+                            <text x="400" y="25" font-size="14">营销类AI助理</text>
+                            <text x="650" y="25" font-size="14">办公类AI助理</text>
+                        </g>
+                        
+                        <!-- YAGO平台层 -->
+                        <g transform="translate(0,200)">
+                            <rect x="100" y="0" width="600" height="40" rx="5" fill="#90CAF9"/>
+                            <text x="400" y="25" text-anchor="middle" font-size="14">YAGO智能应用开发管理运营平台&LLMOPS平台</text>
+                        </g>
+                        
+                        <!-- 底部数据层 -->
+                        <g transform="translate(0,280)">
+                            <!-- 左侧：大模型 -->
+                            <rect x="100" y="0" width="290" height="60" rx="5" fill="#64B5F6"/>
+                            <text x="245" y="35" text-anchor="middle" font-size="14">大模型</text>
+                            
+                            <!-- 右侧：企业数据 -->
+                            <rect x="410" y="0" width="290" height="60" rx="5" fill="#64B5F6"/>
+                            <text x="555" y="25" text-anchor="middle" font-size="14">企业数据资产</text>
+                            <text x="555" y="45" text-anchor="middle" font-size="12">生产数据 经营数据 客户数据</text>
+                        </g>
+                        
+                        <!-- 右侧工程体系 -->
+                        <g transform="translate(720,200)">
+                            <rect x="0" y="0" width="60" height="40" rx="5" fill="#42A5F5"/>
+                            <text x="30" y="25" text-anchor="middle" font-size="12" fill="white">提示词工程</text>
+                            <rect x="0" y="60" width="60" height="40" rx="5" fill="#42A5F5"/>
+                            <text x="30" y="85" text-anchor="middle" font-size="12" fill="white">知识工程</text>
+                            <rect x="0" y="120" width="60" height="40" rx="5" fill="#42A5F5"/>
+                            <text x="30" y="145" text-anchor="middle" font-size="12" fill="white">数据工程</text>
+                        </g>
+                        
+                        <!-- 连接箭头 -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#1976D2"/>
+                            </marker>
+                        </defs>
+                        <g stroke="#1976D2" stroke-width="2" fill="none">
+                            <path d="M 400 280 L 400 240" marker-end="url(#arrowhead)"/>
+                            <path d="M 400 200 L 400 160" marker-end="url(#arrowhead)"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">企业AI助理的应用场景</h1>
+                <div class="slide-text" style="display: flex; justify-content: center;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 90%;">
+                        <!-- 左列 -->
+                        <div>
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 2.5rem;">
+                                <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">1</div>
+                                <div style="flex-grow: 1;">
+                                    <strong style="color: #1976D2; font-size: 1.5rem;">客户服务</strong>
+                                    <ul style="list-style: disc; margin-top: 0.8rem;">
+                                        <li>自动回复客户咨询</li>
+                                        <li>客户支持和问题解决</li>
+                                        <li>客户满意度调查</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start;">
+                                <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">2</div>
+                                <div style="flex-grow: 1;">
+                                    <strong style="color: #1976D2; font-size: 1.5rem;">销售和市场营销</strong>
+                                    <ul style="list-style: disc; margin-top: 0.8rem;">
+                                        <li>潜在客户识别和分类</li>
+                                        <li>个性化推荐和营销活动</li>
+                                        <li>销售预测和分析</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 右列 -->
+                        <div>
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 2.5rem;">
+                                <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">3</div>
+                                <div style="flex-grow: 1;">
+                                    <strong style="color: #1976D2; font-size: 1.5rem;">人力资源管理</strong>
+                                    <ul style="list-style: disc; margin-top: 0.8rem;">
+                                        <li>简历筛选和人才招聘</li>
+                                        <li>员工绩效评估</li>
+                                        <li>员工培训和发展</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start;">
+                                <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">4</div>
+                                <div style="flex-grow: 1;">
+                                    <strong style="color: #1976D2; font-size: 1.5rem;">项目管理</strong>
+                                    <ul style="list-style: disc; margin-top: 0.8rem;">
+                                        <li>项目规划和进度跟踪</li>
+                                        <li>风险评估和应对策略</li>
+                                        <li>资源分配和优化</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">企业AI助理部署方式</h1>
+                <div class="slide-text" style="display: flex; justify-content: center;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 90%;">
+                        <!-- 左侧：API接入 -->
+                        <div style="display: flex; align-items: flex-start;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">1</div>
+                            <div style="flex-grow: 1;">
+                                <strong style="color: #1976D2; font-size: 1.5rem;">API接入</strong>
+                                <ul style="list-style: disc; margin-top: 0.8rem;">
+                                    <li>连续服务，用多久花多少</li>
+                                    <li>开箱即用，快速部署</li>
+                                    <li>敏捷迭代，方案灵活</li>
+                                    <li>按年"订阅"收费，低成本试验</li>
+                                    <li>及时维护更新，服务有保障</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 右侧：私有化部署 -->
+                        <div style="display: flex; align-items: flex-start;">
+                            <div style="min-width: 40px; height: 40px; background: #1976D2; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1.5rem; font-weight: bold; font-size: 1.2rem;">2</div>
+                            <div style="flex-grow: 1;">
+                                <strong style="color: #1976D2; font-size: 1.5rem;">私有化部署</strong>
+                                <ul style="list-style: disc; margin-top: 0.8rem;">
+                                    <li>一次性买断，任意使用</li>
+                                    <li>专属智能体应用开发管理平台，永久使用</li>
+                                    <li>灵活扩展，编织企业专属AI应用生态网络</li>
+                                    <li>累积数据，形成经验壁垒，打造核心竞争力</li>
+                                    <li>数据安全更有保障，高稳定性</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" onclick="prevSlide()">上一页</button>
+        <button class="nav-button" onclick="nextSlide()">下一页</button>
+    </div>
+    <div class="slide-number">1 / 1</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slideNumber = document.querySelector('.slide-number');
+
+        function updateSlideNumber() {
+            slideNumber.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlide = index;
+            updateSlideNumber();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // 添加键盘控制
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // 初始化
+        updateSlideNumber();
+    </script>
+</body>
+</html> 
